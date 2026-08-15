@@ -77,4 +77,15 @@ CREATE INDEX IF NOT EXISTS idx_notifications_user ON notifications(user, read);
 
 console.log(`SQLite connected: ${DB_PATH}`);
 
+// HEAD_ENGINEER_EMAIL: free-tier friendly way to make yourself head engineer.
+// Render's Shell/console cost money, so instead you set this env var and any
+// engineer with that email is auto-promoted on every boot (and on registration,
+// see authController). Idempotent - harmless if the user doesn't exist yet.
+if (process.env.HEAD_ENGINEER_EMAIL) {
+  const info = db
+    .prepare("UPDATE users SET isHead = 1 WHERE email = ? AND role = 'engineer'")
+    .run(String(process.env.HEAD_ENGINEER_EMAIL).trim().toLowerCase());
+  if (info.changes > 0) console.log(`HEAD_ENGINEER_EMAIL: promoted ${process.env.HEAD_ENGINEER_EMAIL}`);
+}
+
 module.exports = db;

@@ -58,10 +58,20 @@ Frontend runs at `http://localhost:5173`.
 
 Note: public registration only allows `employee` or `engineer`. The head
 engineer flag (`isHead: true`) is set once directly in the database — nobody
-can grant it through the app. Run the backend first (so `backend/data/app.db`
-exists), then promote your account:
+can grant it through the app. Two ways to promote your account:
+
+**Option 1 – local dev (recommended).** Run the backend first (so
+`backend/data/app.db` exists), then:
 ```bash
 node -e "const {DatabaseSync}=require('node:sqlite');const db=new DatabaseSync('backend/data/app.db');db.prepare(\"UPDATE users SET isHead=1 WHERE email=?\").run('you@example.com');console.log('isHead set');"
+```
+
+**Option 2 – hosted (free tiers that block shell access).** Set the
+`HEAD_ENGINEER_EMAIL` environment variable (e.g. Render → Environment) and any
+**engineer** registered with that email is auto-promoted on every boot and on
+registration. No shell needed.
+```
+HEAD_ENGINEER_EMAIL=you@example.com
 ```
 Only the head engineer can access `/api/users` (all other engineers get 403).
 

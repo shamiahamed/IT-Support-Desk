@@ -107,6 +107,17 @@ const User = {
     db.prepare('DELETE FROM users WHERE id = ?').run(Number(id));
   },
 
+  // Free-tier friendly way to make someone head engineer without a shell
+  // (Render's Shell/console cost money). Only engineers can be promoted.
+  promoteByEmail(email) {
+    const normalized = String(email).trim().toLowerCase();
+    const info = db
+      .prepare("UPDATE users SET isHead = 1, updatedAt = ? WHERE email = ? AND role = 'engineer'")
+      .run(new Date().toISOString(), normalized);
+    if (info.changes === 0) return null;
+    return User.findOne({ email: normalized });
+  },
+
   findEngineers() {
     return db
       .prepare(`SELECT id AS _id, name, email FROM users WHERE role = 'engineer' ORDER BY name`)

@@ -22,7 +22,16 @@ const register = async (req, res, next) => {
     // Engineers create additional engineers/employees via the Users page.
     const safeRole = ['employee', 'engineer'].includes(role) ? role : 'employee';
 
-    const user = await User.create({ name, email, password, role: safeRole });
+    let user = await User.create({ name, email, password, role: safeRole });
+
+    // HEAD_ENGINEER_EMAIL: auto-promote the owner to head engineer on
+    // registration (no shell needed - free hosting tiers block shell access).
+    if (
+      process.env.HEAD_ENGINEER_EMAIL &&
+      String(email).trim().toLowerCase() === String(process.env.HEAD_ENGINEER_EMAIL).trim().toLowerCase()
+    ) {
+      user = User.promoteByEmail(email) || user;
+    }
 
     const token = generateToken(user);
 
