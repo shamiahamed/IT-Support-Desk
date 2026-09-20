@@ -101,7 +101,7 @@ export default function Notifications() {
       {open && (
         <div
           className="dropdown-menu dropdown-menu-end show shadow"
-          style={{ position: 'absolute', right: 0, top: '110%', width: 340, maxHeight: 420, overflowY: 'auto' }}
+          style={{ position: 'absolute', right: 0, top: '110%', width: 340, maxWidth: 'calc(100vw - 24px)', maxHeight: 420, overflowY: 'auto' }}
         >
           <div className="d-flex justify-content-between align-items-center px-3 py-2 border-bottom">
             <strong className="small">Notifications</strong>

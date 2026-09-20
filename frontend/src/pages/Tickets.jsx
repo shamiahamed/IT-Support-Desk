@@ -67,7 +67,7 @@ export default function Tickets() {
 
   return (
     <div className="container mt-4">
-      <div className="d-flex justify-content-between align-items-center mb-3">
+      <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <div>
           <h3 className="mb-0">
             {isStaff ? 'All Tickets' : 'My Tickets'}
@@ -76,7 +76,7 @@ export default function Tickets() {
             {isStaff ? 'You can see and manage all tickets' : 'Only your submitted tickets are shown'}
           </small>
         </div>
-        <div className="d-flex gap-2 align-items-center">
+        <div className="d-flex gap-2 align-items-center flex-wrap">
           {/* Quick "Assigned to Me" toggle for engineers */}
           {isStaff && (
             <button
@@ -146,33 +146,69 @@ export default function Tickets() {
       {loading ? (
         <p>Loading...</p>
       ) : (
-        <table className="table table-hover">
-          <thead>
-            <tr>
-              <th>Title</th><th>Category</th><th>Priority</th><th>Status</th><th>Assigned To</th><th>Created</th>
-            </tr>
-          </thead>
-          <tbody>
+        <>
+          {/* Desktop: classic table (hidden on small screens) */}
+          <div className="d-none d-md-block table-responsive">
+            <table className="table table-hover align-middle">
+              <thead>
+                <tr>
+                  <th>Title</th><th>Category</th><th>Priority</th><th>Status</th><th>Assigned To</th><th>Created</th>
+                </tr>
+              </thead>
+              <tbody>
+                {tickets.map((t) => (
+                  <tr key={t._id}>
+                    <td><Link to={`/tickets/${t._id}`}>{t.title}</Link></td>
+                    <td>{t.category}</td>
+                    <td>
+                      {/* Color-coded priority badge */}
+                      <span className={`badge text-bg-${PRIORITY_BADGE[t.priority] || 'secondary'}`}>
+                        {t.priority}
+                      </span>
+                    </td>
+                    <td><span className={`badge text-bg-${STATUS_BADGE[t.status]}`}>{t.status}</span></td>
+                    <td>{t.assignedTo?.name || <span className="text-muted">Unassigned</span>}</td>
+                    <td>{new Date(t.createdAt).toLocaleDateString()}</td>
+                  </tr>
+                ))}
+                {tickets.length === 0 && (
+                  <tr><td colSpan={6} className="text-center text-muted">No tickets found</td></tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Mobile: touch-friendly card list */}
+          <div className="d-md-none">
             {tickets.map((t) => (
-              <tr key={t._id}>
-                <td><Link to={`/tickets/${t._id}`}>{t.title}</Link></td>
-                <td>{t.category}</td>
-                <td>
-                  {/* Color-coded priority badge */}
-                  <span className={`badge text-bg-${PRIORITY_BADGE[t.priority] || 'secondary'}`}>
-                    {t.priority}
-                  </span>
-                </td>
-                <td><span className={`badge text-bg-${STATUS_BADGE[t.status]}`}>{t.status}</span></td>
-                <td>{t.assignedTo?.name || <span className="text-muted">Unassigned</span>}</td>
-                <td>{new Date(t.createdAt).toLocaleDateString()}</td>
-              </tr>
+              <Link
+                key={t._id}
+                to={`/tickets/${t._id}`}
+                className="card mb-2 text-decoration-none text-body"
+              >
+                <div className="card-body py-2">
+                  <div className="d-flex justify-content-between align-items-start gap-2">
+                    <h6 className="mb-1">{t.title}</h6>
+                    <span className={`badge text-bg-${PRIORITY_BADGE[t.priority] || 'secondary'} text-nowrap`}>
+                      {t.priority}
+                    </span>
+                  </div>
+                  <div className="d-flex align-items-center gap-2 flex-wrap small text-muted">
+                    <span className={`badge text-bg-${STATUS_BADGE[t.status]}`}>{t.status}</span>
+                    <span>{t.category}</span>
+                    <span>·</span>
+                    <span>{t.assignedTo?.name || 'Unassigned'}</span>
+                    <span>·</span>
+                    <span>{new Date(t.createdAt).toLocaleDateString()}</span>
+                  </div>
+                </div>
+              </Link>
             ))}
             {tickets.length === 0 && (
-              <tr><td colSpan={6} className="text-center text-muted">No tickets found</td></tr>
+              <p className="text-center text-muted py-4">No tickets found</p>
             )}
-          </tbody>
-        </table>
+          </div>
+        </>
       )}
       <small className="text-muted">{tickets.length} ticket(s) shown</small>
     </div>

@@ -116,47 +116,49 @@ export default function Users() {
       {loading ? (
         <p>Loading...</p>
       ) : (
-        <table className="table table-hover">
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Email</th>
-              <th>Role</th>
-              <th>Created</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {users.map((u) => (
-              <tr key={u._id}>
-                <td>{u.name}</td>
-                <td>{u.email}</td>
-                <td>
-                  <span className={`badge text-bg-${ROLE_BADGE[u.role] || 'secondary'}`}>{u.role}</span>
-                </td>
-                <td>{new Date(u.createdAt).toLocaleDateString()}</td>
-                <td>
-                  <button className="btn btn-sm btn-outline-secondary me-1" onClick={() => startEdit(u)}>
-                    Edit
-                  </button>
-                  <button className="btn btn-sm btn-outline-danger" onClick={() => handleDelete(u)}>
-                    Delete
-                  </button>
-                </td>
+        <div className="table-responsive">
+          <table className="table table-hover align-middle">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Created</th>
+                <th>Actions</th>
               </tr>
-            ))}
-            {users.length === 0 && (
-              <tr><td colSpan={5} className="text-center text-muted">No users found</td></tr>
-            )}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {users.map((u) => (
+                <tr key={u._id}>
+                  <td>{u.name}</td>
+                  <td>{u.email}</td>
+                  <td>
+                    <span className={`badge text-bg-${ROLE_BADGE[u.role] || 'secondary'}`}>{u.role}</span>
+                  </td>
+                  <td>{new Date(u.createdAt).toLocaleDateString()}</td>
+                  <td className="text-nowrap">
+                    <button className="btn btn-sm btn-outline-secondary me-1" onClick={() => startEdit(u)}>
+                      Edit
+                    </button>
+                    <button className="btn btn-sm btn-outline-danger" onClick={() => handleDelete(u)}>
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              ))}
+              {users.length === 0 && (
+                <tr><td colSpan={5} className="text-center text-muted">No users found</td></tr>
+              )}
+            </tbody>
+          </table>
+        </div>
       )}
 
       {/* Create User modal */}
       {showCreate && (
         <>
           <div className="modal fade show d-block" tabIndex="-1" role="dialog">
-            <div className="modal-dialog">
+            <div className="modal-dialog modal-dialog-centered modal-dialog-scrollable">
               <div className="modal-content">
                 <div className="modal-header">
                   <h5 className="modal-title">Create User</h5>
@@ -200,7 +202,7 @@ export default function Users() {
       {editing && (
         <>
           <div className="modal fade show d-block" tabIndex="-1" role="dialog">
-            <div className="modal-dialog">
+            <div className="modal-dialog modal-dialog-centered modal-dialog-scrollable">
               <div className="modal-content">
                 <div className="modal-header">
                   <h5 className="modal-title">Edit User — {editing.name}</h5>

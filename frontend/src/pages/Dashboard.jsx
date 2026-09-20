@@ -51,7 +51,7 @@ export default function Dashboard() {
 
   return (
     <div className="container mt-4">
-      <div className="d-flex justify-content-between align-items-center mb-4">
+      <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <h3 className="mb-0">
           Dashboard
           <small className="text-muted fs-6 ms-2">
@@ -83,23 +83,25 @@ export default function Dashboard() {
             <h5 className="mb-0">My Recent Tickets</h5>
             <Link to="/tickets" className="btn btn-outline-secondary btn-sm">View all →</Link>
           </div>
-          <table className="table table-hover">
-            <thead>
-              <tr><th>Title</th><th>Priority</th><th>Status</th><th>Created</th></tr>
-            </thead>
-            <tbody>
-              {recentTickets.map((t) => (
-                <tr key={t._id}>
-                  <td><Link to={`/tickets/${t._id}`}>{t.title}</Link></td>
-                  <td>{t.priority}</td>
-                  <td>
-                    <span className={`badge text-bg-${STATUS_BADGE[t.status]}`}>{t.status}</span>
-                  </td>
-                  <td>{new Date(t.createdAt).toLocaleDateString()}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="table-responsive">
+            <table className="table table-hover">
+              <thead>
+                <tr><th>Title</th><th>Priority</th><th>Status</th><th>Created</th></tr>
+              </thead>
+              <tbody>
+                {recentTickets.map((t) => (
+                  <tr key={t._id}>
+                    <td><Link to={`/tickets/${t._id}`}>{t.title}</Link></td>
+                    <td>{t.priority}</td>
+                    <td>
+                      <span className={`badge text-bg-${STATUS_BADGE[t.status]}`}>{t.status}</span>
+                    </td>
+                    <td>{new Date(t.createdAt).toLocaleDateString()}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 
@@ -107,24 +109,26 @@ export default function Dashboard() {
       {!isEmployee && stats.engineerWorkload.length > 0 && (
         <div className="mt-5">
           <h5>Engineer Workload (active tickets)</h5>
-          <table className="table table-bordered mt-2">
-            <thead>
-              <tr><th>Engineer</th><th>Email</th><th>Active Tickets</th></tr>
-            </thead>
-            <tbody>
-              {stats.engineerWorkload.map((e) => (
-                <tr key={e._id}>
-                  <td>{e.name}</td>
-                  <td>{e.email}</td>
-                  <td>
-                    <span className={`badge ${e.activeTickets > 5 ? 'text-bg-danger' : 'text-bg-success'}`}>
-                      {e.activeTickets}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="table-responsive">
+            <table className="table table-bordered mt-2">
+              <thead>
+                <tr><th>Engineer</th><th>Email</th><th>Active Tickets</th></tr>
+              </thead>
+              <tbody>
+                {stats.engineerWorkload.map((e) => (
+                  <tr key={e._id}>
+                    <td>{e.name}</td>
+                    <td>{e.email}</td>
+                    <td>
+                      <span className={`badge ${e.activeTickets > 5 ? 'text-bg-danger' : 'text-bg-success'}`}>
+                        {e.activeTickets}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 

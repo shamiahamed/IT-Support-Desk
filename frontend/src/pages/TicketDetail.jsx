@@ -77,7 +77,7 @@ export default function TicketDetail() {
 
   return (
     <div className="container mt-4" style={{ maxWidth: 800 }}>
-      <div className="d-flex justify-content-between align-items-start">
+      <div className="d-flex flex-wrap justify-content-between align-items-start gap-2">
         <h3>{ticket.title}</h3>
         {user.role === 'engineer' && (
           <button className="btn btn-outline-danger btn-sm" onClick={handleDelete}>Delete</button>
